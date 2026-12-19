@@ -88,6 +88,48 @@ npm run srt
 - เรนเดอร์บางช่วง เช่นซีน 21–25: `npx remotion render OunDoomsday out/peak.mp4 --frames=2400-2999`
 - ภาพนิ่งตัวอย่างหลายเฟรม: `node scripts/preview.mjs OunDoomsday 0,600,1200 0.5`
 
+
+## Sound Effects
+
+เวอร์ชันหลัก (`OunDoomsdayVO`) มีเอฟเฟกต์เสียง 25 ไฟล์ วางเป็นคิวทั้งหมด 52 จุดใน 29 ซีน ซีน 26 (หักมุม) เงียบสนิทโดยตั้งใจ
+คิวทุกจุดกำหนดไว้ใน `src/sfx.ts` เป็น "ซีน + ตำแหน่งในซีน (0..1)" ถ้าความยาวซีนเปลี่ยน เสียงจะเลื่อนตามเอง
+
+- **ที่มาของเสียง:** คลัง **Epidemic Sound** (ดาวน์โหลดผ่าน Higgsfield) วางไว้ที่ `public/sfx/*.mp3`
+- **ลิขสิทธิ์:** ไฟล์เสียงชุดนี้ **ไม่ได้ commit ขึ้น repo** เพราะ repo นี้เป็นสาธารณะ และสัญญาอนุญาตห้ามแจกจ่ายไฟล์ต้นฉบับ ใช้ได้เฉพาะในวิดีโอที่เรนเดอร์แล้ว
+- **ถ้าเครื่องไม่มีไฟล์ใน `public/sfx/`** ให้เรนเดอร์แบบปิดเสียงเอฟเฟกต์:
+  ```bash
+  npx remotion render OunDoomsdayVO out/oun-doomsday-voiceover.mp4 --props='{"sfx":false}'
+  ```
+- **ปรับระดับเสียงรวม:** ใช้ props `voVolume` (เสียงพากย์) และ `sfxVolume` (เอฟเฟกต์) เช่น `--props='{"sfxVolume":0.7}'`
+- **ใช้เสียงของตัวเอง:** วางไฟล์ mp3 ชื่อเดียวกับที่อยู่ใน `SfxFile` (เช่น `thunder.mp3`, `snore.mp3`) ลงใน `public/sfx/`
+
+| ไฟล์ | ใช้ในซีน |
+|---|---|
+| door-creak | 1, 30 ประตูโรงหนัง |
+| choir | 1, 18 คอรัสสวรรค์ |
+| shimmer | 2, 6, 9, 29 ประกายวิบวับ |
+| whoosh | 2, 5, 7, 11, 16, 21 ซูม/สวิง |
+| boom | 2, 15, 24 อิมแพกต์ |
+| wind-cloth | 3 ผ้าคลุมปลิว |
+| auto-door | 4 ประตูอัตโนมัติ |
+| record-scratch | 7 เผยตู้กดน้ำ |
+| coin-slot | 8 เหรียญตกท่อ |
+| helmet-clang | 9 หมวกเหล็กตกใส่หัว |
+| rain | 10, 20 ฝน |
+| notification | 12 แจ้งเตือน 99+ |
+| typing / click | 13 พิมพ์และกดส่ง, 14 กดรีโมต |
+| crickets | 14, 28 ความเงียบ (จิ้งหรีด) |
+| buzzer | 15 ความจำ 0% |
+| flip-flop | 17 รองเท้าแตะ |
+| scifi-powerup | 19 แผงยานอวกาศ |
+| thunder | 20, 21, 23, 25 ฟ้าผ่า |
+| foil | 21 ฟอยล์ |
+| fire-whoosh | 22 บัลลังก์ |
+| electric-riser | 23–25 พลังพุ่ง |
+| snore | 27 นอนกรน |
+| cartoon-run | 29 วิ่ง |
+| clock-tick | 30 นาฬิกา |
+
 ---
 
 ## โครงสร้างโค้ด
@@ -99,6 +141,7 @@ src/
   timeline.ts              ค่าคงที่ (FPS, ขนาด) + ความยาวแต่ละซีน
   scenes-data.json         ชื่อซีน / โทนสี / ซับไตเติล (แก้ข้อความที่นี่)
   vo-timing.json           ความยาวซีนของเวอร์ชันเสียงพากย์ (สร้างโดย scripts/vo-timing.mjs)
+  sfx.ts                   คิว Sound Effect ทั้งหมด
   lib/anim.ts              Easing (outBack, outExpo, bounce, elastic…), Spring, Noise, Camera Shake, ผสมสี, ตัดคำไทย
   lib/morph.ts             Shape Morphing (resample + align + lerp) + รูปทรงสำเร็จรูป
   lib/fonts.ts             โหลด Kanit จากไฟล์ในเครื่อง

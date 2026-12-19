@@ -3,7 +3,8 @@ import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {Stage} from './components/ui';
 import {ensureFonts, FONT} from './lib/fonts';
-import {SCENES, starts, tc, DEFAULT_DURATIONS} from './timeline';
+import {SCENES, starts, tc, DEFAULT_DURATIONS, FPS} from './timeline';
+import {SFX_CUES, SfxCue} from './sfx';
 import {Scene01, Scene02, Scene03, Scene04, Scene05, Scene06, Scene07, Scene08, Scene09, Scene10, SceneProps} from './scenes/scenes1';
 import {Scene11, Scene12, Scene13, Scene14, Scene15, Scene16, Scene17, Scene18, Scene19, Scene20} from './scenes/scenes2';
 import {Scene21, Scene22, Scene23, Scene24, Scene25, Scene26, Scene27, Scene28, Scene29, Scene30} from './scenes/scenes3';
@@ -21,6 +22,9 @@ export type MainProps = Record<string, unknown> & {
   audio?: boolean;
   subtitles?: boolean;
   guides?: boolean;
+  sfx?: boolean;
+  voVolume?: number;
+  sfxVolume?: number;
 };
 
 const SceneHost: React.FC<{index: number; d: number}> = ({index, d}) => {
@@ -79,7 +83,33 @@ const Guide: React.FC<{offset: number; index: number}> = ({offset, index}) => {
   );
 };
 
-export const Main: React.FC<MainProps> = ({durations = DEFAULT_DURATIONS, audio = false, subtitles = false, guides = false}) => {
+const SfxClip: React.FC<{cue: SfxCue; len: number; master: number}> = ({cue, len, master}) => {
+  const fi = cue.fadeIn ?? 0;
+  const fo = cue.fadeOut ?? 0;
+  return (
+    <Audio
+      src={staticFile(`sfx/${cue.file}.mp3`)}
+      startFrom={Math.round((cue.startFrom ?? 0) * FPS)}
+      loop={cue.loop}
+      volume={(f) => {
+        let v = cue.vol * master;
+        if (fi > 0) v *= Math.min(1, f / fi);
+        if (fo > 0) v *= Math.min(1, Math.max(0, (len - f) / fo));
+        return v;
+      }}
+    />
+  );
+};
+
+export const Main: React.FC<MainProps> = ({
+  durations = DEFAULT_DURATIONS,
+  audio = false,
+  subtitles = false,
+  guides = false,
+  sfx = false,
+  voVolume = 1,
+  sfxVolume = 1,
+}) => {
   const st = starts(durations);
   return (
     <AbsoluteFill style={{backgroundColor: '#0b1640'}}>
@@ -90,7 +120,20 @@ export const Main: React.FC<MainProps> = ({durations = DEFAULT_DURATIONS, audio 
           {guides && <Guide offset={st[i]} index={i} />}
         </Sequence>
       ))}
-      {audio && <Audio src={staticFile('voiceover.wav')} />}
+      {audio && <Audio src={staticFile('voiceover.wav')} volume={voVolume} />}
+      {sfx &&
+        SFX_CUES.map((cue, i) => {
+          const si = cue.scene - 1;
+          const from = st[si] + Math.round(durations[si] * cue.at);
+          const sceneEnd = st[si] + durations[si];
+          const want = cue.dur !== undefined ? Math.round(cue.dur * FPS) : sceneEnd - from;
+          const len = Math.max(1, cue.spill ? want : Math.min(want, sceneEnd - from));
+          return (
+            <Sequence key={`sfx${i}`} from={from} durationInFrames={len} name={`SFX ${cue.file} (ซีน ${cue.scene})`} layout="none">
+              <SfxClip cue={cue} len={len} master={sfxVolume} />
+            </Sequence>
+          );
+        })}
     </AbsoluteFill>
   );
 };
