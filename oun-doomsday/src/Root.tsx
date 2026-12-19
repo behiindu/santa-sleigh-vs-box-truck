@@ -1,5 +1,6 @@
 import React from 'react';
-import {Composition} from 'remotion';
+import {Composition, Still} from 'remotion';
+import {Cover, COVER_W, COVER_H} from './Cover';
 import {Main, MainProps} from './Main';
 import {FPS, WIDTH, HEIGHT, TOTAL_FRAMES, DEFAULT_DURATIONS, VO_DURATIONS, VO_TOTAL_FRAMES} from './timeline';
 
@@ -25,5 +26,7 @@ export const RemotionRoot: React.FC = () => (
       height={HEIGHT}
       defaultProps={{durations: VO_DURATIONS, audio: true, subtitles: false, guides: false, sfx: true, music: true, voVolume: 1, sfxVolume: 1, musicVolume: 1}}
     />
+    {/* ปกคลิป 4:5 */}
+    <Still id="Cover" component={Cover} width={COVER_W} height={COVER_H} defaultProps={{guides: false}} />
   </>
 );
