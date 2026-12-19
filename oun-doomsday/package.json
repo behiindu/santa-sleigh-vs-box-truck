@@ -8,11 +8,11 @@
     "fonts": "node scripts/copy-fonts.mjs",
     "srt": "node scripts/make-srt.mjs",
     "vo-timing": "node scripts/vo-timing.mjs",
-    "still": "remotion still OunDoomsday out/frame-0000.png --frame=0",
-    "render": "remotion render OunDoomsday out/oun-doomsday-60s.mp4",
-    "render:vo": "remotion render OunDoomsdayVO out/oun-doomsday-voiceover.mp4",
-    "render:guide": "remotion render OunDoomsday out/oun-doomsday-60s-guide.mp4 --props='{\"guides\":true,\"subtitles\":true}'",
-    "typecheck": "tsc --noEmit"
+    "still": "remotion still OunDoomsdayVO out/frame-0000.png --frame=0",
+    "render": "remotion render OunDoomsdayVO out/oun-doomsday-voiceover.mp4",
+    "render:guide": "remotion render OunDoomsdayVO out/oun-doomsday-voiceover-guide.mp4 --props='{\"guides\":true,\"subtitles\":true}'",
+    "typecheck": "tsc --noEmit",
+    "render:60s": "remotion render OunDoomsday out/oun-doomsday-60s.mp4"
   },
   "dependencies": {
     "@fontsource/kanit": "5.3.1",

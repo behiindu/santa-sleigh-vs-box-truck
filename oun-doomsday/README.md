@@ -11,8 +11,8 @@
 
 | Composition | ความยาว | ใช้ทำอะไร |
 |---|---|---|
-| `OunDoomsday` | 60 วิ (3,600 เฟรม) | เวอร์ชันหลักตามบรีฟ ซีนละ 2 วิ ไม่มีเสียง (ใส่เสียงพากย์ทีหลังได้) |
-| `OunDoomsdayVO` | ≈140 วิ (8,424 เฟรม) | ฝังเสียงพากย์ `public/voiceover.wav` และวางจุดตัดทั้ง 29 จุดไว้ที่ช่วงเว้นวรรคของเสียง |
+| `OunDoomsdayVO` ⭐ เวอร์ชันหลัก | ≈140 วิ (8,424 เฟรม) | ฝังเสียงพากย์ `public/voiceover.wav` และวางจุดตัดทั้ง 29 จุดไว้ที่ช่วงเว้นวรรคของเสียง |
+| `OunDoomsday` | 60 วิ (3,600 เฟรม) | เวอร์ชันสั้นตามบรีฟเดิม ซีนละ 2 วิ ไม่มีเสียง |
 
 > ไฟล์เสียงพากย์ที่ส่งมายาว **2:19** ซึ่งเกิน 1 นาที จึงทำเวอร์ชัน VO แยกให้ภาพยืดตามเสียง ทุกซีนเขียนแอนิเมชันตาม "สัดส่วนเวลาของซีน" ภาพจึงยืดหรือหดตามความยาวที่กำหนดได้เองโดยไม่ต้องแก้โค้ด
 
@@ -47,17 +47,17 @@ npm run studio
 เปิดเบราว์เซอร์ที่ http://localhost:3000 แล้วเลือก `OunDoomsday` หรือ `OunDoomsdayVO`
 ในแผง Props เปิด `guides: true` เพื่อแสดงไทม์โค้ดและเลขซีน หรือ `subtitles: true` เพื่อแสดงซับ
 
-### 5) Export วิดีโอ 60 วินาที (1080×1920 @ 60fps, H.264)
+### 5) Export เวอร์ชันหลัก: ซิงค์เสียงพากย์ (1080×1920 @ 60fps, H.264 + AAC)
 ```bash
 npm run render
 ```
-ไฟล์จะอยู่ที่ `out/oun-doomsday-60s.mp4`
-
-### 6) Export เวอร์ชันซิงค์เสียงพากย์ (มีเสียงในไฟล์)
-```bash
-npm run render:vo
-```
 ไฟล์จะอยู่ที่ `out/oun-doomsday-voiceover.mp4`
+
+### 6) Export เวอร์ชันสั้น 60 วินาที (ไม่มีเสียง)
+```bash
+npm run render:60s
+```
+ไฟล์จะอยู่ที่ `out/oun-doomsday-60s.mp4`
 
 ### 7) Export เวอร์ชันมีไทม์โค้ดและซับ (ไว้ตัดต่อหรือซิงค์เสียงเอง)
 ```bash
@@ -77,14 +77,14 @@ npm run srt
    npm run vo-timing
    ```
 3. ถ้าต้องการจัดเวลาเอง แก้ตัวเลข `durations` (หน่วยเป็นเฟรม @60fps) ใน `src/vo-timing.json` ได้โดยตรง
-4. รัน `npm run render:vo` อีกครั้ง
+4. รัน `npm run render` อีกครั้ง
 
 ### เคล็ดลับการเรนเดอร์
 - ครั้งแรก Remotion จะดาวน์โหลด Chrome Headless Shell เอง ถ้าเครื่องออฟไลน์ ให้ชี้ไปที่ Chrome หรือ Chromium ที่มีอยู่ในเครื่อง:
   ```bash
   REMOTION_BROWSER="/path/to/chrome" npm run render
   ```
-- เร่งความเร็ว: `npx remotion render OunDoomsday out/a.mp4 --concurrency=8`
+- เร่งความเร็ว: `npx remotion render OunDoomsdayVO out/a.mp4 --concurrency=8`
 - เรนเดอร์บางช่วง เช่นซีน 21–25: `npx remotion render OunDoomsday out/peak.mp4 --frames=2400-2999`
 - ภาพนิ่งตัวอย่างหลายเฟรม: `node scripts/preview.mjs OunDoomsday 0,600,1200 0.5`
 
