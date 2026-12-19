@@ -5,8 +5,9 @@ description: Build code-driven 2D vector motion graphics (Remotion + React + SVG
 
 # Deadpan vector motion graphic (Remotion)
 
-This skill captures a workflow that already shipped once: `oun-doomsday/` in this repo
-(the "เมื่ออ้วนดูดูมเดย์จบ" short). **Reuse it.** Copy the project instead of starting fresh. The
+This skill captures a workflow that already shipped once: `oun-doomsday/` in the GitHub repo
+`behiindu/santa-sleigh-vs-box-truck` (branch `claude/epic-keller-mbqlrf`), the "เมื่ออ้วนดูดูมเดย์จบ" short.
+If that folder isn't in the current workspace, attach the repo (add_repo) and copy `oun-doomsday/` from it. **Reuse it.** Copy the project instead of starting fresh. The
 character, the animation helpers, the props library, the VO timing script and the audio cue
 system are already written and debugged. Read the files before changing them.
 
