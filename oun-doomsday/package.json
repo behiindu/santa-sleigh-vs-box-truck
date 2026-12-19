@@ -1,0 +1,31 @@
+{
+  "name": "oun-doomsday",
+  "version": "1.0.0",
+  "private": true,
+  "description": "เมื่ออ้วนดูดูมเดย์จบ — Deadpan 2D vector motion graphics (Remotion, 1080x1920 @ 60fps)",
+  "scripts": {
+    "studio": "remotion studio",
+    "fonts": "node scripts/copy-fonts.mjs",
+    "srt": "node scripts/make-srt.mjs",
+    "vo-timing": "node scripts/vo-timing.mjs",
+    "still": "remotion still OunDoomsday out/frame-0000.png --frame=0",
+    "render": "remotion render OunDoomsday out/oun-doomsday-60s.mp4",
+    "render:vo": "remotion render OunDoomsdayVO out/oun-doomsday-voiceover.mp4",
+    "render:guide": "remotion render OunDoomsday out/oun-doomsday-60s-guide.mp4 --props='{\"guides\":true,\"subtitles\":true}'",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/kanit": "5.3.1",
+    "@remotion/bundler": "^4.0.550",
+    "@remotion/cli": "4.0.550",
+    "@remotion/fonts": "4.0.550",
+    "@remotion/renderer": "^4.0.550",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.6.3"
+  }
+}
