@@ -98,7 +98,7 @@ npm run srt
 - **ลิขสิทธิ์:** ไฟล์เสียงชุดนี้ **ไม่ได้ commit ขึ้น repo** เพราะ repo นี้เป็นสาธารณะ และสัญญาอนุญาตห้ามแจกจ่ายไฟล์ต้นฉบับ ใช้ได้เฉพาะในวิดีโอที่เรนเดอร์แล้ว
 - **ถ้าเครื่องไม่มีไฟล์ใน `public/sfx/`** ให้เรนเดอร์แบบปิดเสียงเอฟเฟกต์:
   ```bash
-  npx remotion render OunDoomsdayVO out/oun-doomsday-voiceover.mp4 --props='{"sfx":false}'
+  npx remotion render OunDoomsdayVO out/oun-doomsday-voiceover.mp4 --props='{"sfx":false,"music":false}'
   ```
 - **ปรับระดับเสียงรวม:** ใช้ props `voVolume` (เสียงพากย์) และ `sfxVolume` (เอฟเฟกต์) เช่น `--props='{"sfxVolume":0.7}'`
 - **ใช้เสียงของตัวเอง:** วางไฟล์ mp3 ชื่อเดียวกับที่อยู่ใน `SfxFile` (เช่น `thunder.mp3`, `snore.mp3`) ลงใน `public/sfx/`
@@ -130,6 +130,23 @@ npm run srt
 | cartoon-run | 29 วิ่ง |
 | clock-tick | 30 นาฬิกา |
 
+## เพลงประกอบ (Score)
+
+เวอร์ชันหลักมีเพลงประกอบ 4 ท่อน คิวกำหนดใน `src/music.ts` อ้างอิงจุดเริ่มซีนและตัดจบตรงปลายซีน ถ้าเปลี่ยนความยาวซีน เพลงจะเลื่อนตามเอง
+
+| ไฟล์ (`public/music/`) | ช่วง | อารมณ์ |
+|---|---|---|
+| `epic-tension.mp3` | ซีน 3–25 (0:10–1:52) | ทำนองตึงเครียดแบบเทรลเลอร์ ไต่ระดับไปเรื่อย ๆ |
+| `orchestral-climax.mp3` | 1:51.6–1:56.3 | ออร์เคสตราไต่ขึ้น พีคตรงลูกบอลพลังงาน แล้ว **ตัดเงียบกริบ** ที่ซีน 26 |
+| `music-box.mp3` | ซีน 27 | กล่องดนตรีกล่อมนอน |
+| — | ซีน 28 | เงียบ (ตัดดำ "อ้าว...") |
+| `cartoon-orchestra.mp3` | ซีน 29–30 | ออร์เคสตราการ์ตูน วิ่งกลับโรงหนังจนวนลูป |
+
+- เพลงวางต่ำกว่าเสียงพากย์โดยเฉลี่ยราว 17 dB ฟังเสียงพากย์ได้ชัด
+- **ลิขสิทธิ์:** เพลงมาจาก Epidemic Sound (ผ่าน Higgsfield) และ **ไม่ได้ commit ขึ้น repo** เหมือนไฟล์ SFX
+- **ถ้าไม่มีไฟล์ใน `public/music/`** ให้ปิดเพลง: `--props='{"music":false}'`
+- **ปรับระดับเพลง:** `--props='{"musicVolume":0.7}'`
+
 ---
 
 ## โครงสร้างโค้ด
@@ -142,6 +159,7 @@ src/
   scenes-data.json         ชื่อซีน / โทนสี / ซับไตเติล (แก้ข้อความที่นี่)
   vo-timing.json           ความยาวซีนของเวอร์ชันเสียงพากย์ (สร้างโดย scripts/vo-timing.mjs)
   sfx.ts                   คิว Sound Effect ทั้งหมด
+  music.ts                 คิวเพลงประกอบ
   lib/anim.ts              Easing (outBack, outExpo, bounce, elastic…), Spring, Noise, Camera Shake, ผสมสี, ตัดคำไทย
   lib/morph.ts             Shape Morphing (resample + align + lerp) + รูปทรงสำเร็จรูป
   lib/fonts.ts             โหลด Kanit จากไฟล์ในเครื่อง

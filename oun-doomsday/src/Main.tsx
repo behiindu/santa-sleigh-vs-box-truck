@@ -5,6 +5,7 @@ import {Stage} from './components/ui';
 import {ensureFonts, FONT} from './lib/fonts';
 import {SCENES, starts, tc, DEFAULT_DURATIONS, FPS} from './timeline';
 import {SFX_CUES, SfxCue} from './sfx';
+import {MUSIC_CUES} from './music';
 import {Scene01, Scene02, Scene03, Scene04, Scene05, Scene06, Scene07, Scene08, Scene09, Scene10, SceneProps} from './scenes/scenes1';
 import {Scene11, Scene12, Scene13, Scene14, Scene15, Scene16, Scene17, Scene18, Scene19, Scene20} from './scenes/scenes2';
 import {Scene21, Scene22, Scene23, Scene24, Scene25, Scene26, Scene27, Scene28, Scene29, Scene30} from './scenes/scenes3';
@@ -25,6 +26,8 @@ export type MainProps = Record<string, unknown> & {
   sfx?: boolean;
   voVolume?: number;
   sfxVolume?: number;
+  music?: boolean;
+  musicVolume?: number;
 };
 
 const SceneHost: React.FC<{index: number; d: number}> = ({index, d}) => {
@@ -83,12 +86,14 @@ const Guide: React.FC<{offset: number; index: number}> = ({offset, index}) => {
   );
 };
 
-const SfxClip: React.FC<{cue: SfxCue; len: number; master: number}> = ({cue, len, master}) => {
+type ClipCue = Pick<SfxCue, 'vol' | 'startFrom' | 'fadeIn' | 'fadeOut' | 'loop'>;
+
+const SfxClip: React.FC<{cue: ClipCue; src: string; len: number; master: number}> = ({cue, src, len, master}) => {
   const fi = cue.fadeIn ?? 0;
   const fo = cue.fadeOut ?? 0;
   return (
     <Audio
-      src={staticFile(`sfx/${cue.file}.mp3`)}
+      src={staticFile(src)}
       startFrom={Math.round((cue.startFrom ?? 0) * FPS)}
       loop={cue.loop}
       volume={(f) => {
@@ -109,6 +114,8 @@ export const Main: React.FC<MainProps> = ({
   sfx = false,
   voVolume = 1,
   sfxVolume = 1,
+  music = false,
+  musicVolume = 1,
 }) => {
   const st = starts(durations);
   return (
@@ -130,7 +137,18 @@ export const Main: React.FC<MainProps> = ({
           const len = Math.max(1, cue.spill ? want : Math.min(want, sceneEnd - from));
           return (
             <Sequence key={`sfx${i}`} from={from} durationInFrames={len} name={`SFX ${cue.file} (ซีน ${cue.scene})`} layout="none">
-              <SfxClip cue={cue} len={len} master={sfxVolume} />
+              <SfxClip cue={cue} src={`sfx/${cue.file}.mp3`} len={len} master={sfxVolume} />
+            </Sequence>
+          );
+        })}
+      {music &&
+        MUSIC_CUES.map((cue, i) => {
+          const from = Math.max(0, st[cue.scene - 1] + Math.round((cue.offset ?? 0) * FPS));
+          const end = st[cue.untilScene - 1] + durations[cue.untilScene - 1];
+          const len = Math.max(1, end - from);
+          return (
+            <Sequence key={`mus${i}`} from={from} durationInFrames={len} name={`MUSIC ${cue.file}`} layout="none">
+              <SfxClip cue={cue} src={`music/${cue.file}.mp3`} len={len} master={musicVolume} />
             </Sequence>
           );
         })}

@@ -3,3 +3,4 @@ out/
 .DS_Store
 # Sound effects (Epidemic Sound license — do not redistribute)
 public/sfx/
+public/music/

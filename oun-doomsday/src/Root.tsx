@@ -13,7 +13,7 @@ export const RemotionRoot: React.FC = () => (
       fps={FPS}
       width={WIDTH}
       height={HEIGHT}
-      defaultProps={{durations: DEFAULT_DURATIONS, audio: false, subtitles: false, guides: false, sfx: false}}
+      defaultProps={{durations: DEFAULT_DURATIONS, audio: false, subtitles: false, guides: false, sfx: false, music: false}}
     />
     {/* เวอร์ชันซิงค์เสียงพากย์: จุดตัดซีนวางตรงช่วงเว้นวรรคของเสียง (src/vo-timing.json) */}
     <Composition
@@ -23,7 +23,7 @@ export const RemotionRoot: React.FC = () => (
       fps={FPS}
       width={WIDTH}
       height={HEIGHT}
-      defaultProps={{durations: VO_DURATIONS, audio: true, subtitles: false, guides: false, sfx: true, voVolume: 1, sfxVolume: 1}}
+      defaultProps={{durations: VO_DURATIONS, audio: true, subtitles: false, guides: false, sfx: true, music: true, voVolume: 1, sfxVolume: 1, musicVolume: 1}}
     />
   </>
 );
